@@ -14,7 +14,7 @@ class Grid
             $this->cells[$x] = [];
 
             foreach (str_split($line) as $y => $char) {
-                $this->cells[$x][$y] = new Cell(
+                $this->cells[$x][$y] = new CellX(
                     x: $x,
                     y: $y,
                     paper: $char === '@',
@@ -27,7 +27,7 @@ class Grid
         $this->cols = count($this->cells[0]);
     }
 
-    public function getCell(int $x, int $y): ?Cell
+    public function getCell(int $x, int $y): ?CellX
     {
         if ($x < 0 || $x >= $this->rows || $y < 0 || $y >= $this->cols) {
             return null;
